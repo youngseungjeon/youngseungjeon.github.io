@@ -16,6 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400&display=swap&text=%EC%A0%84%EC%98%81%EC%8A%B9">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -25,7 +26,7 @@
     <ul>
       <li><a href="#about">about</a></li>
       <li><a href="#news">news</a></li>
-      <li><a href="#research">research</a></li>
+      <li><a href="research.html" data-section="research">research</a></li>
       <li data-needs="service" hidden><a href="#service">service</a></li>
       <li><a href="https://drive.google.com/file/d/1ejexjCXgKPNPpQ04bB0MactOiiGfZRNr/view?usp=sharing" target="_blank" rel="noopener">cv</a></li>
     </ul>
@@ -35,6 +36,7 @@
 
     <!-- ===================== ABOUT ===================== -->
     <header id="about" class="masthead">
+      <div class="mast-side">
       <div class="photo">
         <!-- Put a square photo at images/profile.jpg. Until then, the mark below is shown. -->
         <img src="images/profile.jpg" alt="Youngseung Jeon" width="432" height="432"
@@ -57,42 +59,27 @@
         </span>
       </div>
 
+      <!-- Links under the photo: email, Google Scholar, X, CV -->
+      <ul class="side-links" aria-label="Contact and profiles">
+        <li><a data-user="ysj" data-domain="ucla.edu" href="#about" aria-label="Email" title="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a></li>
+        <li><a href="https://scholar.google.com/citations?user=vW3z2OUAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></a></li>
+        <li><a href="https://twitter.com/YoungseungJ" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X (Twitter)"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></li>
+        <li><a href="https://www.linkedin.com/in/youngseung-j-007315118/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a></li>
+        <li><a href="https://drive.google.com/file/d/1ejexjCXgKPNPpQ04bB0MactOiiGfZRNr/view?usp=sharing" target="_blank" rel="noopener" aria-label="CV" title="CV"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></a></li>
+      </ul>
+      </div>
+
       <div class="mast-head">
         <h1 class="name">Youngseung Jeon <span class="name-ko" lang="ko">전영승</span></h1>
         <p class="tagline grad-text">Ph.D. Candidate @ <span class="nowrap">UCLA HCI Research</span></p>
       </div>
 
       <div class="mast-body">
-        <ul class="profile-links">
-          <li>
-            <a data-user="ysj" data-domain="ucla.edu" href="#about">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
-              email
-            </a>
-          </li>
-          <li>
-            <a href="https://drive.google.com/file/d/1ejexjCXgKPNPpQ04bB0MactOiiGfZRNr/view?usp=sharing" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
-              cv
-            </a>
-          </li>
-          <li>
-            <a href="https://scholar.google.com/citations?user=vW3z2OUAAAAJ&amp;hl=en" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5 12 5l10 4.5L12 14z"/><path d="M6 11.6v4.4c0 1.1 2.7 2.5 6 2.5s6-1.4 6-2.5v-4.4"/><path d="M22 9.5v5"/></svg>
-              scholar
-            </a>
-          </li>
-          <li>
-            <a href="https://twitter.com/YoungseungJ" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.9 7.9"/></svg>
-              twitter
-            </a>
-          </li>
-        </ul>
-
         <div class="bio">
           <p>Hi! I am Youngseung, a Ph.D. candidate in Electrical and Computer Engineering at UCLA. I work in <a href="https://hci.ucla.edu/" target="_blank" rel="noopener">UCLA HCI Research</a> with Professor <a href="https://hci.prof/" target="_blank" rel="noopener">Xiang ‘Anthony’ Chen</a>.</p>
-          <p>My research sits at the intersection of <strong>HCI and AI</strong>. I design, build, and study interactive AI systems that augment human abilities in <strong>scientific discovery</strong>, <strong>creativity</strong>, and <strong>information consumption</strong>. Most of my recent work supports biomedical discovery in collaboration with drug discovery teams. For each task, I build both the models (NLP) and the interfaces (HCI).</p>
+          <h2 class="bio-heading">Symbiotic Computing for Scientific Discovery</h2>
+          <p>I work on symbiotic computing for science: systems that embed AI into scientists’ workflows to overcome the limits of human reasoning while closing AI’s <a href="https://arxiv.org/abs/2311.02462" target="_blank" rel="noopener">capability–deployment gap</a>.</p>
+          <p><strong>Methodology:</strong> I study how experts work and where they struggle, then combine empirical data and human-factors theory to identify interaction design patterns for building symbiotic systems: 1) aligning AI models with how scientists reason and judge, and 2) designing interfaces that help scientists understand, steer, and appropriately trust those models.</p>
           <p>I was a research intern at <a href="https://www.tri.global/" target="_blank" rel="noopener">Toyota Research Institute (TRI)</a>.</p>
           <p class="callout"><strong>I am on the job market</strong> for postdoc positions. Feel free to reach out!</p>
         </div>
@@ -109,19 +96,10 @@
     <!-- ===================== RESEARCH (edit papers in data.js) ===================== -->
     <section id="research" class="section" aria-labelledby="research-title">
       <h2 id="research-title" class="section-title">Research</h2>
-      <p class="research-intro">
-        My work follows three lines:
-        <button type="button" class="topic-link" data-topic="target protein identification">target protein identification</button>,
-        <button type="button" class="topic-link" data-topic="molecule optimization">molecule optimization</button>, and
-        <button type="button" class="topic-link" data-topic="hypothesis generation">hypothesis generation</button>.
-        Before moving into science, I built <button type="button" class="topic-link" data-topic="creativity support">creativity support</button> tools such as FashionQ for fashion design, and I carried that methodology into scientific discovery.
-        Selected papers are below; <a href="https://scholar.google.com/citations?user=vW3z2OUAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a> has the full list.
+      <p class="research-note">
+        Selected papers. The full list is on the <a href="research.html">research page</a>.
       </p>
-      <div id="pub-filters" class="filters" role="group" aria-label="Filter papers"></div>
-      <div id="pub-grid" class="pub-grid"></div>
-      <p id="pub-empty" class="pub-empty" hidden>
-        No papers match this topic and year. <button type="button" class="text-btn" data-reset>Show all papers</button>
-      </p>
+      <div id="research-groups"></div>
     </section>
 
     <!-- ===================== SERVICE (appears once SERVICE in data.js has entries) ===================== -->
@@ -135,7 +113,7 @@
   <footer class="wrap">
     <div class="site-footer">
       <p>Youngseung Jeon <span class="footer-email">ysj [at] ucla [dot] edu</span></p>
-      <p>Last updated <span id="updated">November 2026</span>. Design inspired by <a href="https://dayeonki.github.io/" target="_blank" rel="noopener">Dayeon (Zoey) Ki’s website</a>.</p>
+      <p>Last updated <span id="updated">November 2026</span>.</p>
       <p><a href="#about">Back to top</a></p>
     </div>
   </footer>

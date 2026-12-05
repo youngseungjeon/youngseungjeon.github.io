@@ -1,7 +1,9 @@
 /* ==========================================================================
-   Site content: news, publications, and service.
+   Site content: news, papers, and service.
    Edit this file to update the site. No build step is needed.
    Text fields accept simple HTML such as <b>, <i>, and <a href="...">.
+   The research statement lives in index.html, and the research page
+   intro lives in research.html.
    ========================================================================== */
 
 // Your name exactly as it appears in author lists. It is highlighted on cards.
@@ -36,44 +38,65 @@ const NEWS_TYPES = {
 };
 
 
-/* ---------- Research topics ----------
-   name → dot color. This order is the order of the filter chips.
-   A chip only appears when at least one paper uses the topic.          */
+/* ---------- Fields (분야) ----------
+   The homepage groups selected papers under these headings, in this order,
+   and the research page filters by them.                                 */
 
-const TOPICS = {
-  "target protein identification": "#1a7f78",
-  "molecule optimization": "#3a4a9f",
-  "hypothesis generation": "#6b4fb3",
-  "human–AI collaboration": "#b23a62",
-  "creativity support": "#a8731a",
-};
+const FIELDS = [
+  { id: "ai", name: "AI", color: "#3a4a9f" },
+  { id: "hci", name: "HCI", color: "#1a7f78" },
+];
+
+/* ---------- Domains (도메인) ----------
+   Research page filter and card label.
+   icon   a Font Awesome icon name (fontawesome.com/icons, free solid set)
+   color  dot color of the topic label on homepage cards                 */
+
+const DOMAINS = [
+  { id: "science", name: "science", icon: "fa-flask", color: "#1a7f78" },
+  { id: "design", name: "design", icon: "fa-pen-ruler", color: "#7b8394" },
+  { id: "politics", name: "politics", icon: "fa-landmark", color: "#7b8394" },
+];
 
 
 /* ---------- Publications ----------
-   Cards are sorted by year (newest first), then by the order below.
-   id       short unique name, used for the card's anchor (#pub-halo)
-   short    label drawn on the generated thumbnail
-   image    optional figure, e.g. "images/pubs/halo.png" (16:9 works best).
-            Leave "" to keep the generated thumbnail.
-   authors  add * or † after a name for equal contribution ("Jane Doe*")
-   award    optional, e.g. "Best Paper Honorable Mention"
-   links    any of: paper, arxiv, pdf, code, dataset, video, slides, project, demo   */
+   Every paper appears on the research page (research.html), newest first.
+   Papers with selected: true also appear on the homepage, in the order below.
+
+   id        short unique name, used for the card's anchor (#pub-halo)
+   short     label drawn on the generated thumbnail
+   field     one of the FIELDS ids ("ai" or "hci")
+   domain    one of the DOMAINS ids ("science", "design", "politics")
+   topic     label on homepage cards, e.g. "drug discovery"
+   year      used by the research page's year filter
+   image     optional figure, e.g. "images/pubs/halo.png". Leave "" for the generated thumbnail.
+   authors   add * after a name for equal contribution ("Jane Doe*")
+   award     optional, e.g. "Best Paper Honorable Mention"
+   links     any of: paper, arxiv, pdf, code, dataset, video, slides, project, demo, press
+   selected  true shows the paper on the homepage
+   earlier   true shows a selected paper under "Earlier work" in its homepage group
+   hidden    true keeps a paper in this file but off the whole site              */
 
 const PUBLICATIONS = [
+
+  /* ===== AI ===== */
   {
-    id: "halo",
-    short: "HALO",
-    title: "HALO: Interactive Co-abductive Reasoning in Scientific Hypothesis Generation",
-    authors: ["Youngseung Jeon", "Kat Limqueco", "JiaSyuan Chang", "Xiang ‘Anthony’ Chen"],
-    venue: "UIST 2026",
-    year: 2026,
-    topics: ["molecule optimization", "hypothesis generation"],
-    summary: "A human–AI system for co-abductive reasoning in drug discovery. Medicinal chemists cluster candidate molecules, identify optimization strategies, and combine the strategies into promising molecular hypotheses.",
-    image: "",
+    id: "grappi",
+    short: "GraPPI",
+    title: "GraPPI: A Retrieve-Divide-Solve GraphRAG Framework for Large-scale Protein-protein Interaction Exploration",
+    authors: ["Ziwen Li", "Xiang ‘Anthony’ Chen", "Youngseung Jeon"],
+    venue: "NAACL 2025 (Findings)",
+    year: 2025,
+    field: "ai",
+    domain: "science",
+    topic: "drug discovery",
+    summary: "A retrieve-divide-solve GraphRAG framework for exploring large-scale protein–protein interaction networks.",
+    image: "images/pubs/grappi.png",
     links: {
-      // paper: "https://doi.org/10.1145/3830398.3830566",  // ACM DL; uncomment once the page is live
-      arxiv: "https://arxiv.org/abs/2607.18564",
+      paper: "https://aclanthology.org/2025.findings-naacl.201/",
+      code: "https://github.com/AaronLi43/GraPPI",
     },
+    selected: true,
   },
   {
     id: "ragppi",
@@ -82,14 +105,106 @@ const PUBLICATIONS = [
     authors: ["Youngseung Jeon", "Ziwen Li", "Thomas Li", "JiaSyuan Chang", "Morteza Ziyadi", "Xiang ‘Anthony’ Chen"],
     venue: "EACL 2026 (Main)",
     year: 2026,
-    topics: ["target protein identification"],
-    summary: "A benchmark for evaluating retrieval-augmented generation on the biological effects of protein–protein interactions, a key step in drug target identification. Experts annotated a gold set, and an ensemble LLM evaluator built a larger silver set.",
-    image: "",
+    field: "ai",
+    domain: "science",
+    topic: "drug discovery",
+    summary: "A benchmark for evaluating retrieval-augmented generation on the biological effects of protein–protein interactions, a key step in drug target identification.",
+    image: "images/pubs/ragppi.png",
     links: {
       paper: "https://aclanthology.org/2026.eacl-long.203/",
       arxiv: "https://arxiv.org/abs/2505.23823",
       dataset: "https://huggingface.co/datasets/Youngseung/RAGPPI",
+      code: "https://github.com/youngseungjeon/RAGPPI",
     },
+    selected: true,
+  },
+  {
+    id: "c-moral",
+    short: "C-MORAL",
+    title: "C-MORAL: Controllable Multi-Objective Molecular Optimization with Reinforcement Alignment for LLMs",
+    authors: ["Rui Gao*", "Youngseung Jeon*", "Swastik Roy", "Morteza Ziyadi", "Xiang ‘Anthony’ Chen"],
+    venue: "Preprint",
+    year: 2026,
+    field: "ai",
+    domain: "science",
+    topic: "drug discovery",
+    summary: "A reinforcement learning post-training framework that aligns LLMs with competing drug-design objectives for controllable multi-objective molecular optimization.",
+    image: "images/pubs/c-moral.png",
+    links: {
+      arxiv: "https://arxiv.org/abs/2604.23061",
+    },
+    selected: true,
+  },
+  {
+    id: "promise",
+    short: "PROMISE",
+    title: "PROMISE: Joint Plausibility and Novelty Rewards in Reinforcement Learning for Biomedical Hypothesis Generation",
+    authors: ["Youngseung Jeon", "JiaSyuan Chang", "Yihe Marina Xu", "Jiarui Cui", "Rui Gao", "Pranav Narayanan Venkit", "Xiang ‘Anthony’ Chen"],
+    venue: "Under review",
+    year: 2026,
+    field: "ai",
+    domain: "science",
+    topic: "biomedicine",
+    summary: "A reinforcement learning framework that rewards novelty and plausibility jointly to generate promising biomedical hypotheses.",
+    image: "images/pubs/promise.png",
+    links: {
+      // arxiv: "https://arxiv.org/abs/...",  // add once the preprint is posted
+    },
+    selected: true,
+  },
+  {
+    id: "khan",
+    short: "KHAN",
+    title: "KHAN: Knowledge-Aware Hierarchical Attention Networks for Accurate Political Stance Prediction",
+    authors: ["Yunyong Ko", "Seongeun Ryu", "Soeun Han", "Youngseung Jeon", "Jaehoon Kim", "Sohyung Park", "Kyungsik Han", "Hanghang Tong", "Sang-Wook Kim"],
+    venue: "WWW 2023",
+    year: 2023,
+    field: "ai",
+    domain: "politics",
+    topic: "news",
+    summary: "A knowledge-aware hierarchical attention model for political stance prediction.",
+    image: "images/pubs/khan.png",
+    links: {
+      paper: "https://dl.acm.org/doi/abs/10.1145/3543507.3583300",
+      code: "https://github.com/yy-ko/khan-www23",
+    },
+  },
+  {
+    id: "fancy",
+    short: "FANCY",
+    title: "FANCY: Human-centered, Deep Learning-based Framework for Fashion Style Analysis",
+    authors: ["Youngseung Jeon", "Seungwan Jin", "Kyungsik Han"],
+    venue: "WWW 2021",
+    year: 2021,
+    field: "ai",
+    domain: "design",
+    topic: "fashion",
+    summary: "A human-centered deep learning framework for fashion style analysis.",
+    image: "images/pubs/fancy.jpg",
+    links: {
+      paper: "https://dl.acm.org/doi/abs/10.1145/3442381.3449833",
+      video: "https://www.youtube.com/watch?v=tfxmIoDmJnU",
+    },
+  },
+
+  /* ===== HCI ===== */
+  {
+    id: "halo",
+    short: "HALO",
+    title: "HALO: Interactive Co-abductive Reasoning in Scientific Hypothesis Generation",
+    authors: ["Youngseung Jeon", "Kat Limqueco", "JiaSyuan Chang", "Xiang ‘Anthony’ Chen"],
+    venue: "UIST 2026",
+    year: 2026,
+    field: "hci",
+    domain: "science",
+    topic: "drug discovery",
+    summary: "A human–AI system for co-abductive reasoning in drug discovery. Medicinal chemists cluster candidate molecules, identify optimization strategies, and combine the strategies into promising molecular hypotheses.",
+    image: "images/pubs/halo.png",
+    links: {
+      // paper: "https://doi.org/10.1145/3830398.3830566",  // ACM DL; uncomment once the page is live
+      arxiv: "https://arxiv.org/abs/2607.18564",
+    },
+    selected: true,
   },
   {
     id: "danny",
@@ -98,28 +213,45 @@ const PUBLICATIONS = [
     authors: ["Youngseung Jeon", "Christopher Hwang", "Xiang ‘Anthony’ Chen"],
     venue: "IUI 2025",
     year: 2025,
-    topics: ["human–AI collaboration"],
+    field: "hci",
+    domain: "science",
+    topic: "healthcare",
     summary: "A system that helps non-experts label medical data more accurately while reducing over-reliance on AI.",
-    image: "",
+    image: "images/pubs/danny.jpg",
     links: {
       paper: "https://dl.acm.org/doi/full/10.1145/3708359.3712161",
       code: "https://github.com/SwagMasterDave/DANNY",
     },
+    selected: true,
   },
   {
-    id: "grappi",
-    short: "GraPPI",
-    title: "GraPPI: A Retrieve-Divide-Solve GraphRAG Framework for Large-scale Protein-protein Interaction Exploration",
-    authors: ["Ziwen Li", "Xiang ‘Anthony’ Chen", "Youngseung Jeon"],
-    venue: "NAACL 2025 (Findings)",
+    id: "perspectevolver",
+    short: "PerspectEvolver",
+    title: "PerspectEvolver: Sensemaking of Evolving Perspectives in Multi-Agent Deliberation for Research Ideation",
+    authors: ["Youngseung Jeon", "et al."],  // replace "et al." with the full author list
+    venue: "Under review",
+    year: 2026,
+    field: "hci",
+    domain: "science",
+    topic: "science",
+    summary: "A multi-agent system in which researchers configure perspectives and develop research hypotheses as the perspectives evolve through deliberation.",
+    image: "images/pubs/perspectevolver.png",
+    links: {},
+    selected: true,
+  },
+  {
+    id: "happier",
+    short: "HAPPIER",
+    title: "Supporting Medicinal Chemists in Iterative Hypothesis Generation for Drug Target Identification",
+    authors: ["Youngseung Jeon", "Christopher Hwang", "Ziwen Li", "Taylor Le Lievre", "Jesus J. Campagna", "Cohn Whitaker", "Varghese John", "Eunice Jun", "Xiang ‘Anthony’ Chen"],
+    venue: "Preprint",
     year: 2025,
-    topics: ["target protein identification"],
-    summary: "A retrieve-divide-solve GraphRAG framework for exploring large-scale protein–protein interaction networks.",
-    image: "",
-    links: {
-      paper: "https://aclanthology.org/2025.findings-naacl.201/",
-      code: "https://github.com/AaronLi43/GraPPI",
-    },
+    field: "hci",
+    domain: "science",
+    topic: "drug discovery",
+    summary: "A system that helps medicinal chemists form and test hypotheses about drug targets by showing several selection factors in one graph and checking AI suggestions against their own expertise.",
+    image: "images/pubs/happier.png",
+    links: { arxiv: "https://arxiv.org/abs/2512.11105" },
   },
   {
     id: "wheel-design",
@@ -128,12 +260,30 @@ const PUBLICATIONS = [
     authors: ["Youngseung Jeon", "Matthew K. Hong", "Yan-Ying Chen", "Kalani Murakami", "Jonathan Q. Li", "Xiang ‘Anthony’ Chen", "Matthew Klenk"],
     venue: "CHI 2024 (Case Study)",
     year: 2024,
-    topics: ["creativity support", "human–AI collaboration"],
+    field: "hci",
+    domain: "design",
+    topic: "product design",
     summary: "A case study on combining machine learning with human aesthetic assessments to explore design spaces, applied to automotive wheel design.",
-    image: "",
+    image: "images/pubs/wheel-design.jpg",
     links: {
       paper: "https://dl.acm.org/doi/full/10.1145/3613905.3637103",
       video: "https://www.youtube.com/watch?v=jopHmVV56iQ",
+    },
+  },
+  {
+    id: "hearhere",
+    short: "HearHere",
+    title: "HearHere: Mitigating Echo Chambers in News Consumption through an AI-based Web System",
+    authors: ["Youngseung Jeon", "Jaehoon Kim", "Sohyung Park", "Yunyong Ko", "Seongeun Ryu", "Sang-Wook Kim", "Kyungsik Han"],
+    venue: "CSCW 2024",
+    year: 2024,
+    field: "hci",
+    domain: "politics",
+    topic: "news",
+    summary: "An AI-based web system that mitigates echo chambers in news consumption.",
+    image: "images/pubs/hearhere.jpg",
+    links: {
+      paper: "https://dl.acm.org/doi/abs/10.1145/3637340",
     },
   },
   {
@@ -143,11 +293,32 @@ const PUBLICATIONS = [
     authors: ["Youngseung Jeon", "Seungwan Jin", "Patrick C. Shih", "Kyungsik Han"],
     venue: "CHI 2021",
     year: 2021,
-    topics: ["creativity support"],
+    field: "hci",
+    domain: "design",
+    topic: "fashion",
     summary: "An AI-driven creativity support tool that facilitates ideation in fashion design.",
-    image: "",
+    image: "images/pubs/fashionq.jpg",
     links: {
       paper: "https://dl.acm.org/doi/10.1145/3411764.3445093",
+      video: "https://www.youtube.com/watch?v=MZHfGiVachY",
+    },
+  },
+  {
+    id: "chamberbreaker",
+    short: "ChamberBreaker",
+    title: "ChamberBreaker: Mitigating Echo Chamber Effect and Supporting Information Hygiene through a Gamified Inoculation System",
+    authors: ["Youngseung Jeon", "Bogoan Kim", "Aiping Xiong", "Dongwon Lee", "Kyungsik Han"],
+    venue: "CSCW 2021",
+    year: 2021,
+    field: "hci",
+    domain: "politics",
+    topic: "news",
+    summary: "A gamified inoculation system that mitigates the echo chamber effect and supports information hygiene.",
+    image: "images/pubs/chamberbreaker.png",
+    links: {
+      paper: "https://dl.acm.org/doi/abs/10.1145/3479859",
+      video: "https://www.youtube.com/watch?v=GgWCM7BKAOY",
+      press: "https://news.psu.edu/story/672621/2021/10/15/research/new-game-can-help-users-identify-avoid-online-echo-chambers",
     },
   },
 ];
