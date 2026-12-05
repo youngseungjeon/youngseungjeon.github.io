@@ -56,6 +56,7 @@ const DOMAINS = [
   { id: "science", name: "science", icon: "fa-flask", color: "#1a7f78" },
   { id: "design", name: "design", icon: "fa-pen-ruler", color: "#7b8394" },
   { id: "politics", name: "politics", icon: "fa-landmark", color: "#7b8394" },
+  { id: "user-modeling", name: "user modeling", icon: "fa-user", color: "#7b8394" },
 ];
 
 
@@ -185,6 +186,38 @@ const PUBLICATIONS = [
       video: "https://www.youtube.com/watch?v=tfxmIoDmJnU",
     },
   },
+  {
+    id: "better-targeting",
+    short: "Gender Modeling",
+    title: "Better Targeting of Consumers: Modeling Multifactorial Gender and Biological Sex from Instagram Posts",
+    authors: ["Youngseung Jeon", "Seung Gon Jeon", "Kyungsik Han"],
+    venue: "UMUAI 2020",
+    year: 2020,
+    field: "ai",
+    domain: "user-modeling",
+    topic: "user modeling",
+    summary: "Predicts gender identity and biological sex from the images, text, and activity in users’ Instagram posts, and shows how the predictions support consumer targeting.",
+    image: "images/pubs/better-targeting.png",
+    links: {
+      paper: "https://link.springer.com/article/10.1007/s11257-020-09260-w",
+    },
+  },
+  {
+    id: "photos-dont-have-me",
+    short: "Instagram Users",
+    title: "Photos Don’t Have Me, But How Do You Know Me? Analyzing and Predicting Users on Instagram",
+    authors: ["Kyungsik Han", "Yonggeol Jo", "Youngseung Jeon", "Bogoan Kim", "Junho Song", "Sang-Wook Kim"],
+    venue: "UMAP 2018 (Adjunct)",
+    year: 2018,
+    field: "ai",
+    domain: "user-modeling",
+    topic: "user modeling",
+    summary: "Predicts the gender and age of Instagram users from their activities, the objects in their photos, and their tags.",
+    image: "images/pubs/photos-dont-have-me.png",
+    links: {
+      paper: "https://dl.acm.org/doi/10.1145/3213586.3225232",
+    },
+  },
 
   /* ===== HCI ===== */
   {
@@ -250,6 +283,7 @@ const PUBLICATIONS = [
     summary: "A system that helps medicinal chemists form and test hypotheses about drug targets by showing several selection factors in one graph and checking AI suggestions against their own expertise.",
     image: "images/pubs/happier.png",
     links: { arxiv: "https://arxiv.org/abs/2512.11105" },
+    selected: true,
   },
   {
     id: "wheel-design",
@@ -317,6 +351,22 @@ const PUBLICATIONS = [
       paper: "https://dl.acm.org/doi/abs/10.1145/3479859",
       video: "https://www.youtube.com/watch?v=GgWCM7BKAOY",
       press: "https://news.psu.edu/story/672621/2021/10/15/research/new-game-can-help-users-identify-avoid-online-echo-chambers",
+    },
+  },
+  {
+    id: "backward-movement",
+    short: "VR Movement",
+    title: "I Feel More Engaged When I Move!: Deep Learning-based Backward Movement Detection and its Application",
+    authors: ["Seungwon Paik", "Youngseung Jeon", "Patrick C. Shih", "Kyungsik Han"],
+    venue: "IEEE VR 2021",
+    year: 2021,
+    field: "hci",
+    domain: "user-modeling",
+    topic: "virtual reality",
+    summary: "A deep learning model detects backward steps from body tracking in VR, and a user study compares model-based movement with controller- and treadmill-based movement.",
+    image: "images/pubs/backward-movement.png",
+    links: {
+      pdf: "https://patshih.luddy.indiana.edu/publications/IEEE_VR_2021.pdf",
     },
   },
 ];

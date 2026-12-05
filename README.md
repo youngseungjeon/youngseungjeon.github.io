@@ -27,7 +27,7 @@
 블록 하나를 복사해서 내용만 바꾸면 됩니다. 각 항목의 뜻:
 
 - `field`: 분야. `"ai"` 또는 `"hci"`
-- `domain`: 도메인. `"science"`, `"design"`, `"politics"` 중 하나
+- `domain`: 도메인. `"science"`, `"design"`, `"politics"`, `"user-modeling"` 중 하나
 - `year`: 연도. research 페이지의 연도 필터에 쓰입니다
 - `topic`: 홈 화면 카드 오른쪽 위에 보이는 세부 분야 (예: `"drug discovery"`)
 - `selected: true`: 홈 화면에도 보입니다. 없으면 research 페이지에만 보입니다
