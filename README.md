@@ -39,6 +39,7 @@ research 페이지는 연도 최신순으로 정렬하고, 같은 해에서는 �
 ## 자주 하는 수정
 
 - **프로필 사진**: 정사각형 사진을 `images/profile.jpg` 이름으로 올리면 자동으로 바뀝니다.
+- **CV**: 새 CV PDF의 이름을 `cv.pdf`로 바꿔서 올리면 기존 파일을 덮어씁니다. 상단 메뉴의 cv와 사진 아래 CV 아이콘이 이 파일을 엽니다 (주소: `https://<GitHub아이디>.github.io/cv.pdf`).
 - **뉴스 추가**: `data.js`의 `NEWS`에 한 항목 추가 (`date: "2026-12"`, `type: "paper"` 등). 날짜순 정렬은 자동이고, 6개 이상이면 "Show all" 버튼이 생깁니다.
 - **홈 화면 연구 소개**: `index.html`의 `ABOUT` 부분 (`Symbiotic Computing for Scientific Discovery`).
 - **research 페이지 소개 문장**: `research.html`의 `INTRO` 부분.

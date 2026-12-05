@@ -19,7 +19,7 @@ const NEWS = [
   {
     date: "2026-08",
     type: "paper",
-    text: '<a href="https://arxiv.org/abs/2607.18564">HALO</a> was accepted to <b>UIST 2026</b>.',
+    text: '<a href="https://dl.acm.org/doi/full/10.1145/3830398.3830566">HALO</a> was accepted to <b>UIST 2026</b>.',
   },
   {
     date: "2026-01",
@@ -81,44 +81,6 @@ const PUBLICATIONS = [
 
   /* ===== AI ===== */
   {
-    id: "grappi",
-    short: "GraPPI",
-    title: "GraPPI: A Retrieve-Divide-Solve GraphRAG Framework for Large-scale Protein-protein Interaction Exploration",
-    authors: ["Ziwen Li", "Xiang ‘Anthony’ Chen", "Youngseung Jeon"],
-    venue: "NAACL 2025 (Findings)",
-    year: 2025,
-    field: "ai",
-    domain: "science",
-    topic: "drug discovery",
-    summary: "A retrieve-divide-solve GraphRAG framework for exploring large-scale protein–protein interaction networks.",
-    image: "images/pubs/grappi.png",
-    links: {
-      paper: "https://aclanthology.org/2025.findings-naacl.201/",
-      code: "https://github.com/AaronLi43/GraPPI",
-    },
-    selected: true,
-  },
-  {
-    id: "ragppi",
-    short: "RAGPPI",
-    title: "RAGPPI: Retrieval-Augmented Generation Benchmark for Protein–Protein Interactions in Drug Discovery",
-    authors: ["Youngseung Jeon", "Ziwen Li", "Thomas Li", "JiaSyuan Chang", "Morteza Ziyadi", "Xiang ‘Anthony’ Chen"],
-    venue: "EACL 2026 (Main)",
-    year: 2026,
-    field: "ai",
-    domain: "science",
-    topic: "drug discovery",
-    summary: "A benchmark for evaluating retrieval-augmented generation on the biological effects of protein–protein interactions, a key step in drug target identification.",
-    image: "images/pubs/ragppi.png",
-    links: {
-      paper: "https://aclanthology.org/2026.eacl-long.203/",
-      arxiv: "https://arxiv.org/abs/2505.23823",
-      dataset: "https://huggingface.co/datasets/Youngseung/RAGPPI",
-      code: "https://github.com/youngseungjeon/RAGPPI",
-    },
-    selected: true,
-  },
-  {
     id: "c-moral",
     short: "C-MORAL",
     title: "C-MORAL: Controllable Multi-Objective Molecular Optimization with Reinforcement Alignment for LLMs",
@@ -149,6 +111,43 @@ const PUBLICATIONS = [
     image: "images/pubs/promise.png",
     links: {
       // arxiv: "https://arxiv.org/abs/...",  // add once the preprint is posted
+    },
+    selected: true,
+  },
+  {
+    id: "ragppi",
+    short: "RAGPPI",
+    title: "RAGPPI: Retrieval-Augmented Generation Benchmark for Protein–Protein Interactions in Drug Discovery",
+    authors: ["Youngseung Jeon", "Ziwen Li", "Thomas Li", "JiaSyuan Chang", "Morteza Ziyadi", "Xiang ‘Anthony’ Chen"],
+    venue: "EACL 2026 (Main)",
+    year: 2026,
+    field: "ai",
+    domain: "science",
+    topic: "drug discovery",
+    summary: "A benchmark for evaluating retrieval-augmented generation on the biological effects of protein–protein interactions, a key step in drug target identification.",
+    image: "images/pubs/ragppi.png",
+    links: {
+      paper: "https://aclanthology.org/2026.eacl-long.203/",
+      dataset: "https://huggingface.co/datasets/Youngseung/RAGPPI",
+      code: "https://github.com/youngseungjeon/RAGPPI",
+    },
+    selected: true,
+  },
+  {
+    id: "grappi",
+    short: "GraPPI",
+    title: "GraPPI: A Retrieve-Divide-Solve GraphRAG Framework for Large-scale Protein-protein Interaction Exploration",
+    authors: ["Ziwen Li", "Xiang ‘Anthony’ Chen", "Youngseung Jeon"],
+    venue: "NAACL 2025 (Findings)",
+    year: 2025,
+    field: "ai",
+    domain: "science",
+    topic: "drug discovery",
+    summary: "A retrieve-divide-solve GraphRAG framework for exploring large-scale protein–protein interaction networks.",
+    image: "images/pubs/grappi.png",
+    links: {
+      paper: "https://aclanthology.org/2025.findings-naacl.201/",
+      code: "https://github.com/AaronLi43/GraPPI",
     },
     selected: true,
   },
@@ -216,8 +215,7 @@ const PUBLICATIONS = [
     summary: "A human–AI system for co-abductive reasoning in drug discovery. Medicinal chemists cluster candidate molecules, identify optimization strategies, and combine the strategies into promising molecular hypotheses.",
     image: "images/pubs/halo.png",
     links: {
-      // paper: "https://doi.org/10.1145/3830398.3830566",  // ACM DL; uncomment once the page is live
-      arxiv: "https://arxiv.org/abs/2607.18564",
+      paper: "https://dl.acm.org/doi/full/10.1145/3830398.3830566",
     },
     selected: true,
   },
