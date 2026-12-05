@@ -43,8 +43,8 @@ const NEWS_TYPES = {
    and the research page filters by them.                                 */
 
 const FIELDS = [
-  { id: "ai", name: "AI", color: "#3a4a9f" },
   { id: "hci", name: "HCI", color: "#1a7f78" },
+  { id: "ai", name: "AI", color: "#3a4a9f" },
 ];
 
 /* ---------- Domains (도메인) ----------
@@ -189,6 +189,21 @@ const PUBLICATIONS = [
 
   /* ===== HCI ===== */
   {
+    id: "perspectevolver",
+    short: "PerspectEvolver",
+    title: "PerspectEvolver: Sensemaking of Evolving Perspectives in Multi-Agent Deliberation for Research Ideation",
+    authors: ["Youngseung Jeon", "et al."],  // replace "et al." with the full author list
+    venue: "Under review",
+    year: 2026,
+    field: "hci",
+    domain: "science",
+    topic: "science",
+    summary: "A multi-agent system in which researchers configure perspectives and develop research hypotheses as the perspectives evolve through deliberation.",
+    image: "images/pubs/perspectevolver.png",
+    links: {},
+    selected: true,
+  },
+  {
     id: "halo",
     short: "HALO",
     title: "HALO: Interactive Co-abductive Reasoning in Scientific Hypothesis Generation",
@@ -222,21 +237,6 @@ const PUBLICATIONS = [
       paper: "https://dl.acm.org/doi/full/10.1145/3708359.3712161",
       code: "https://github.com/SwagMasterDave/DANNY",
     },
-    selected: true,
-  },
-  {
-    id: "perspectevolver",
-    short: "PerspectEvolver",
-    title: "PerspectEvolver: Sensemaking of Evolving Perspectives in Multi-Agent Deliberation for Research Ideation",
-    authors: ["Youngseung Jeon", "et al."],  // replace "et al." with the full author list
-    venue: "Under review",
-    year: 2026,
-    field: "hci",
-    domain: "science",
-    topic: "science",
-    summary: "A multi-agent system in which researchers configure perspectives and develop research hypotheses as the perspectives evolve through deliberation.",
-    image: "images/pubs/perspectevolver.png",
-    links: {},
     selected: true,
   },
   {

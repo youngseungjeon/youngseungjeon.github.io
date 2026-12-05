@@ -49,6 +49,8 @@ research 페이지는 연도 최신순으로 정렬하고, 같은 해에서는 �
 
 GitHub 웹에서 파일을 열고 연필 아이콘(Edit)으로 고친 뒤 Commit하면 1분 안에 반영됩니다.
 
+**고친 내용이 바로 안 보일 때**: GitHub Pages는 브라우저가 파일을 최대 10분까지 저장해 두게 합니다. `data.js`, `main.js`, `style.css`를 고쳤다면 `index.html`과 `research.html` 아래쪽의 `?v=` 뒤 숫자를 아무 새 숫자로 바꿔 함께 올리세요. 그러면 방문자 브라우저가 새 파일을 바로 받아 옵니다. 내 화면에서 확인할 때는 Cmd+Shift+R(강력 새로고침)이나 시크릿 창을 쓰면 됩니다.
+
 ## 내 컴퓨터에서 미리보기
 
 이 폴더에서 `python3 -m http.server` 실행 후 http://localhost:8000 접속. (`index.html`을 더블클릭해도 열리지만, research 페이지의 주소 필터는 서버로 열 때 가장 잘 동작합니다.)
