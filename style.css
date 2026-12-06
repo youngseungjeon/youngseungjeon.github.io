@@ -700,7 +700,7 @@ a.pub-thumb:hover svg { transform: scale(1.03); }
 }
 .site-footer p { margin: 0; }
 .site-footer a { color: var(--ink-2); }
-.footer-email { margin-left: .6rem; font-family: var(--mono); }
+.footer-email { margin-left: .6rem; font-family: var(--mono); white-space: nowrap; }
 
 /* ---------- responsive ---------- */
 
@@ -750,6 +750,8 @@ a.pub-thumb:hover svg { transform: scale(1.03); }
   /* one card at a time, with the edge of the next card showing */
   .pub-row { grid-auto-columns: 86%; gap: 1rem; }
   .paper-grid { grid-template-columns: minmax(0, 1fr); }
+  /* on phones the email gets its own line under the copyright notice */
+  .footer-email { display: block; margin: .35rem 0 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
