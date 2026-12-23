@@ -12,7 +12,8 @@
   const domains = typeof DOMAINS !== "undefined" && Array.isArray(DOMAINS) ? DOMAINS : [];
   const pubs = typeof PUBLICATIONS !== "undefined" ? PUBLICATIONS : [];
   const service = typeof SERVICE !== "undefined" ? SERVICE : [];
-  const me = typeof ME !== "undefined" ? ME : "";
+  // ME may be one name or a list of the spellings used in author lists
+  const me = typeof ME !== "undefined" ? [].concat(ME).map((n) => String(n).trim()).filter(Boolean) : [];
 
   const NEWS_VISIBLE = 5;
   const GRAY = "#7b8394";
@@ -229,7 +230,7 @@
       if (/^et al\.?$/i.test(text.trim())) return (i ? " " : "") + "et al.";
       const name = text.replace(/[*†‡]+$/, "");
       const mark = text.slice(name.length);
-      const html = name.trim() === me ? `<span class="me">${esc(name)}</span>` : esc(name);
+      const html = me.includes(name.trim()) ? `<span class="me">${esc(name)}</span>` : esc(name);
       return (i ? ", " : "") + html + (mark ? `<sup>${esc(mark)}</sup>` : "");
     }).join("");
   }

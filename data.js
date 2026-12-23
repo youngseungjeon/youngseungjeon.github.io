@@ -7,7 +7,8 @@
    ========================================================================== */
 
 // Your name exactly as it appears in author lists. It is highlighted on cards.
-const ME = "Youngseung Jeon";
+// List every spelling you have published under.
+const ME = ["Youngseung Jeon", "Youngseung ‘Noah’ Jeon"];
 
 
 /* ---------- News ----------
@@ -17,14 +18,19 @@ const ME = "Youngseung Jeon";
 
 const NEWS = [
   {
+    date: "2026-12",
+    type: "paper",
+    text: '<b>AgentAgora</b> was accepted to <b>CHI 2027</b>. 👏🎉',
+  },
+  {
     date: "2026-08",
     type: "paper",
-    text: '<a href="https://dl.acm.org/doi/full/10.1145/3830398.3830566">HALO</a> was accepted to <b>UIST 2026</b>.',
+    text: '<a href="https://dl.acm.org/doi/full/10.1145/3830398.3830566">HALO</a> was accepted to <b>UIST 2026</b>. 👏🎉',
   },
   {
     date: "2026-01",
     type: "paper",
-    text: '<a href="https://aclanthology.org/2026.eacl-long.203/">RAGPPI</a> was accepted to the <b>EACL 2026</b> main conference.',
+    text: '<a href="https://aclanthology.org/2026.eacl-long.203/">RAGPPI</a> was accepted to the <b>EACL 2026</b> main conference. 👏🎉',
   },
 ];
 
@@ -221,12 +227,12 @@ const PUBLICATIONS = [
 
   /* ===== HCI ===== */
   {
-    id: "perspectevolver",
-    short: "PerspectEvolver",
-    title: "PerspectEvolver: Sensemaking of Evolving Perspectives in Multi-Agent Deliberation for Research Ideation",
-    authors: ["Youngseung Jeon", "et al."],  // replace "et al." with the full author list
-    venue: "Under review",
-    year: 2026,
+    id: "agentagora",
+    short: "AgentAgora",
+    title: "AgentAgora: Evolving Perspectives through Multi-Agent Deliberation for Research Ideation",
+    authors: ["Youngseung ‘Noah’ Jeon", "Kat Limqueco", "Benjamin Garcia", "April Yi Wang", "Xiang ‘Anthony’ Chen"],
+    venue: "CHI 2027",
+    year: 2027,
     field: "hci",
     domain: "science",
     topic: "science",
