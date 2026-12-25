@@ -20,7 +20,7 @@ const NEWS = [
   {
     date: "2026-12",
     type: "paper",
-    text: '<b>AgentAgora</b> was accepted to <b>CHI 2027</b>. 👏🎉',
+    text: '<a href="https://arxiv.org/abs/2612.39896">AgentAgora</a> was accepted to <b>CHI 2027</b>. 👏🎉',
   },
   {
     date: "2026-08",
@@ -238,7 +238,7 @@ const PUBLICATIONS = [
     topic: "science",
     summary: "A multi-agent system in which researchers configure perspectives and develop research hypotheses as the perspectives evolve through deliberation.",
     image: "images/pubs/perspectevolver.png",
-    links: {},
+    links: { arxiv: "https://arxiv.org/abs/2612.39896" },
     selected: true,
   },
   {
