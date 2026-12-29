@@ -229,7 +229,7 @@ const PUBLICATIONS = [
   {
     id: "perspectevolver",
     short: "PerspectEvolver",
-    title: "PerspectEvolver: Sensemaking of Evolving Perspectives in Multi-Agent Deliberation for Research Ideation",
+    title: "PerspectEvolver: Evolving Perspectives through Multi-Agent Deliberation for Research Ideation",
     authors: ["Youngseung ‘Noah’ Jeon", "Kat Limqueco", "Benjamin Garcia", "April Yi Wang", "Xiang ‘Anthony’ Chen"],
     venue: "CHI 2027",
     year: 2027,
