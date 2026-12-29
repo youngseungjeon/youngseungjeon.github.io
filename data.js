@@ -20,7 +20,7 @@ const NEWS = [
   {
     date: "2026-12",
     type: "paper",
-    text: '<a href="https://arxiv.org/abs/2612.39896">AgentAgora</a> was accepted to <b>CHI 2027</b>. 👏🎉',
+    text: '<a href="https://arxiv.org/abs/2612.39896">PerspectEvolver</a> was accepted to <b>CHI 2027</b>. 👏🎉',
   },
   {
     date: "2026-08",
@@ -227,9 +227,9 @@ const PUBLICATIONS = [
 
   /* ===== HCI ===== */
   {
-    id: "agentagora",
-    short: "AgentAgora",
-    title: "AgentAgora: Evolving Perspectives through Multi-Agent Deliberation for Research Ideation",
+    id: "perspectevolver",
+    short: "PerspectEvolver",
+    title: "PerspectEvolver: Sensemaking of Evolving Perspectives in Multi-Agent Deliberation for Research Ideation",
     authors: ["Youngseung ‘Noah’ Jeon", "Kat Limqueco", "Benjamin Garcia", "April Yi Wang", "Xiang ‘Anthony’ Chen"],
     venue: "CHI 2027",
     year: 2027,
